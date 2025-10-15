@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SUPERA — Landing (Demo)</title>
+  <style>
+    :root{--bg:#f7fafc;--card:#fff;--muted:#6b7280;--brand:#4f46e5;}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; background:var(--bg); color:#0f172a;}
+    .wrap{max-width:980px;margin:28px auto;padding:20px;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:8px;background:var(--brand)}
+    h1{margin:8px 0 0;font-size:28px}
+    p.lead{color:var(--muted);margin:8px 0 16px}
+    .grid{display:grid;gap:16px}
+    .grid-2{grid-template-columns:1fr 420px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input[type="text"], input[type="email"], select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf3;font-size:14px}
+    button{background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .small{font-size:13px;color:#6b7280}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-ghost{background:#fff;border:1px solid #e6edf3;color:#0f172a;padding:8px 10px;border-radius:8px}
+    .toolbar{position:fixed;right:18px;bottom:18px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.08);display:flex;gap:8px;align-items:center}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid #f1f5f9;font-size:13px;text-align:left}
+    .modal-back{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center}
+    .modal{width:90%;max-width:820px;background:#fff;padding:16px;border-radius:10px}
+    .error{color:#b91c1c;font-size:13px;margin-top:6px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:600;font-size:13px}
+    @media (max-width: 900px){ .grid-2{grid-template-columns: 1fr} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo"></div><div><strong>SUPERA</strong><div class="small">Gestão de Riscos Psicossociais (Demo)</div></div></div>
+      <div class="controls"><button class="btn-ghost" id="openLeadsBtn">Painel de Leads</button><button class="btn-ghost" id="openConfigBtn">Config</button></div>
+    </header>
+
+    <main class="grid grid-2">
+      <section>
+        <div class="card">
+          <div class="pill">Conforme NR‑1 • GRO</div>
+          <h1>Reduza riscos psicossociais e aumente o bem‑estar do seu time</h1>
+          <p class="lead">Programa prático: Diagnóstico → Intervenção → Monitoramento. Demo interativa — envie leads e veja-os na prática.</p>
+          <div style="margin-top:12px" class="small">Benefícios: conformidade, clima, produtividade. Implementação típica: 4–8 semanas.</div>
+        </div>
+
+        <div style="margin-top:16px" class="card">
+          <h3>O problema</h3>
+          <ul class="small">
+            <li>Sobrecarga e falta de autonomia</li>
+            <li>Assédio e conflitos sem tratamento</li>
+            <li>GRO/NR‑1 sem fatores psicossociais avaliados</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Agende seu diagnóstico</h3>
+          <p class="small">Preencha o formulário — os dados ficam salvos localmente e podem ser enviados para o seu webhook (integração).</p>
+
+          <form id="leadForm" style="margin-top:12px">
+            <div><label>Nome</label><input type="text" id="nome" required></div>
+            <div style="margin-top:8px">
+              <label>Email corporativo</label>
+              <input type="email" id="email" required placeholder="voce@empresa.com">
+              <div id="emailErr" class="error" style="display:none"></div>
+            </div>
+            <div style="margin-top:8px"><label>Empresa</label><input id="empresa" type="text"></div>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+              <div style="flex:1;min-width:160px">
+                <label>Tamanho do time</label>
+                <select id="colab"><option>1–50</option><option>51–200</option><option>201–1000</option><option>1000+</option></select>
+              </div>
+              <div style="flex:1;min-width:160px">
+                <label>Interesse</label>
+                <select id="interesse"><option>Diagnóstico (GRO/NR-1)</option><option>Formação de líderes</option><option>Plano antiassédio</option><option>Programa completo</option></select>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:flex-start">
+              <input type="checkbox" id="consent"><label for="consent" class="small">Concordo com a Política de Privacidade e autorizo contato.</label>
+            </div>
+            <div id="consentErr" class="error" style="display:none"></div>
+
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <button type="submit">Quero minha proposta</button>
+              <button type="button" class="btn-ghost" id="seedBtn">Leads Demo</button>
+            </div>
+
+            <div style="margin-top:8px" class="small">Ao enviar, você concorda com a política de privacidade (demo).</div>
+            <div id="sentMsg" style="margin-top:12px;display:none" class="card small">Recebido com sucesso! ✅</div>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer style="margin-top:20px" class="small muted">© SUPERA — Demo • Local demo (localStorage)</footer>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar" role="toolbar">
+    <div style="font-size:12px;color:#374151">Painel</div>
+    <button id="openLeadsBtn2" class="btn-ghost">Abrir Leads</button>
+    <button id="openConfigBtn2" class="btn-ghost">Config</button>
+    <button id="exportBtn" class="btn-ghost">Exportar CSV</button>
+    <button id="clearBtn" class="btn-ghost">Limpar</button>
+  </div>
+
+  <!-- Modals -->
+  <div id="modalBack" class="modal-back">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Storage helpers
+    const LS_KEY = 'supera_leads_demo_v1';
+    const CFG_KEY = 'supera_cfg_demo_v1';
+
+    function readLeads(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'[]') }catch{ return [] } }
+    function saveLeads(v){ localStorage.setItem(LS_KEY, JSON.stringify(v)) }
+
+    function readCfg(){ try{ return JSON.parse(localStorage.getItem(CFG_KEY)||'{"webhook":""}') }catch{ return {webhook:""} } }
+    function saveCfg(c){ localStorage.setItem(CFG_KEY, JSON.stringify(c)) }
+
+    // ====== Utils
+    function isCorporateEmail(email){
+      const free = /(gmail|yahoo|hotmail|outlook|live|icloud|bol|uol|terra|gmx|protonmail)\\.(com|com\\.br|br|net)$/i;
+      const domain = (email.split('@')[1]||'').toLowerCase();
+      return !!domain && !free.test(domain);
+    }
+    function showModal(html){
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalBack').style.display = 'flex';
+    }
+    function closeModal(){ document.getElementById('modalBack').style.display = 'none'; }
+
+    document.getElementById('modalBack').addEventListener('click', (e)=>{ if(e.target.id === 'modalBack') closeModal() });
+
+    // ====== Form submit
+    const form = document.getElementById('leadForm');
+    form.addEventListener('submit', async (ev)=>{
+      ev.preventDefault();
+      document.getElementById('emailErr').style.display='none';
+      document.getElementById('consentErr').style.display='none';
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const empresa = document.getElementById('empresa').value.trim();
+      const colaboradores = document.getElementById('colab').value;
+      const interesse = document.getElementById('interesse').value;
+      const consent = document.getElementById('consent').checked;
+
+      let hasErr=false;
+      if(!isCorporateEmail(email)){ document.getElementById('emailErr').textContent='Use um e-mail corporativo (não aceitamos provedores gratuitos).'; document.getElementById('emailErr').style.display='block'; hasErr=true }
+      if(!consent){ document.getElementById('consentErr').textContent='É necessário consentir com a Política de Privacidade.'; document.getElementById('consentErr').style.display='block'; hasErr=true }
+      if(hasErr) return;
+
+      const payload = { nome, email, empresa, colaboradores, interesse, consent, createdAt: new Date().toISOString() };
+      const leads = readLeads();
+      leads.unshift(payload);
+      saveLeads(leads);
+      document.getElementById('sentMsg').style.display='block';
+
+      // webhook posting if configured
+      const cfg = readCfg();
+      if(cfg.webhook){
+        try{
+          fetch(cfg.webhook, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+        }catch(err){
+          console.warn('webhook error', err);
+        }
+      }
+    });
+
+    // ====== Panel actions
+    function renderLeadsTable(){
+      const leads = readLeads();
+      const rows = leads.map(l => `<tr><td>${l.nome||''}</td><td>${l.email||''}</td><td>${l.empresa||''}</td><td>${l.colaboradores||''}</td><td>${l.interesse||''}</td><td>${new Date(l.createdAt).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="6" class="small muted">Nenhum lead</td></tr>';
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3>Leads (${leads.length})</h3>
+          <div style="display:flex;gap:8px"><button id="closePanelBtn" class="btn-ghost">Fechar</button></div>
+        </div>
+        <div style="margin-top:12px;overflow:auto"><table><thead><tr><th>Nome</th><th>Email</th><th>Empresa</th><th>Time</th><th>Interesse</th><th>Recebido</th></tr></thead><tbody>${rows}</tbody></table></div>
+      `;
+    }
+    function openLeadsPanel(){ showModal(renderLeadsTable()); document.getElementById('closePanelBtn').addEventListener('click', closeModal) }
+
+    document.getElementById('openLeadsBtn').addEventListener('click', openLeadsPanel);
+    document.getElementById('openLeadsBtn2').addEventListener('click', openLeadsPanel);
+
+    // ====== Config modal
+    function openConfig(){
+      const cfg = readCfg();
+      showModal(`
+        <h3>Configurações</h3>
+        <div style="margin-top:8px" class="small">Cole a URL de webhook do seu CRM (Zapier, Make, HubSpot, RD Station, Airtable Automations).</div>
+        <div style="margin-top:12px"><label>URL do Webhook</label><input id="cfgWebhook" type="text" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6edf3" value="${cfg.webhook||''}"></div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px"><button id="cfgCancel" class="btn-ghost">Cancelar</button><button id="cfgSave">Salvar</button></div>
+      `);
+      document.getElementById('cfgCancel').addEventListener('click', closeModal);
+      document.getElementById('cfgSave').addEventListener('click', ()=>{
+        const webhook = document.getElementById('cfgWebhook').value.trim();
+        saveCfg({ webhook });
+        closeModal();
+      })
+    }
+    document.getElementById('openConfigBtn').addEventListener('click', openConfig);
+    document.getElementById('openConfigBtn2').addEventListener('click', openConfig);
+
+    // ====== Seed demo leads
+    document.getElementById('seedBtn').addEventListener('click', ()=>{
+      const samples = [
+        { nome:'Ana Lima', email:'ana.lima@empresa.com', empresa:'Empresa A', colaboradores:'201–1000', interesse:'Programa completo', consent:true, createdAt:new Date().toISOString() },
+        { nome:'Carlos Souza', email:'carlos@startup.io', empresa:'Startup IO', colaboradores:'51–200', interesse:'Diagnóstico (GRO/NR-1)', consent:true, createdAt:new Date(Date.now()-86400000).toISOString() }
+      ];
+      const leads = readLeads(); saveLeads([...samples, ...leads]); openLeadsPanel();
+    });
+
+    // ====== Export CSV
+    function exportCSV(){
+      const leads = readLeads();
+      if(!leads.length){ alert('Nenhum lead para exportar'); return; }
+      const header = ['nome','email','empresa','colaboradores','interesse','consent','createdAt'];
+      const rows = leads.map(l => header.map(h => (l[h]||'').toString().replace(/"/g,'""')) );
+      const csv = [header.join(','), ...rows.map(r => r.map(v=>`"${v}"`).join(','))].join('\\n');
+      const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download=`leads-supera-${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+    document.getElementById('exportBtn').addEventListener('click', exportCSV);
+
+    // ====== Clear
+    document.getElementById('clearBtn').addEventListener('click', ()=>{
+      if(confirm('Apagar todos os leads locais?')){
+        localStorage.removeItem(LS_KEY);
+        openLeadsPanel();
+      }
+    });
+  </script>
+</body>
+</html>
